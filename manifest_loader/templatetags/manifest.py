@@ -7,13 +7,13 @@ register = template.Library()
 @register.tag('manifest')
 def do_manifest(parser, token): 
     """Returns the manifest tag"""
-    return ManifestNode(token)
+    pass
 
 
 @register.tag('manifest_match')
 def do_manifest_match(parser, token):
     """Returns manifest match tag"""
-    return ManifestMatchNode(token)
+    pass
 
 
 class ManifestNode(template.Node):
@@ -31,8 +31,7 @@ class ManifestNode(template.Node):
         """
         returns the url of the found asset
         """
-        manifest_key = _get_value(self.bits[1], context)
-        return manifest(manifest_key, context)
+        pass
 
 
 class ManifestMatchNode(template.Node):
@@ -52,7 +51,5 @@ class ManifestMatchNode(template.Node):
         returns a string of all found urls,
             each embedded in the provided string
         """
-        search_string = _get_value(self.bits[1], context)
-        output_tag = _get_value(self.bits[2], context)
-        return manifest_match(search_string, output_tag, context)
+        pass
 
